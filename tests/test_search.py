@@ -80,6 +80,28 @@ class BuildLoopTest(unittest.TestCase):
         self.assertEqual([kind for _, kind, _ in log], ["rejected", "accepted"])
         self.assertEqual(best, 4)
 
+    def test_best_is_updated_by_a_candidate_that_the_accept_rule_rejects(self):
+        """`best` is the best candidate ever evaluated, whatever the accept rule decides."""
+        llm = MockLLM([envelope(1)])
+        best, best_score, log = build_and_validate(
+            llm, lambda v: float(v), lambda c, sc, cur, scur: False,  # reject everything
+            incumbent=5, spec=IntSpec(), budget=1, retries=0, minimize=True)
+        self.assertEqual([kind for _, kind, _ in log], ["rejected"])
+        self.assertEqual((best, best_score), (1, 1.0))
+
+    def test_an_exception_raised_while_evaluating_a_candidate_is_a_failed_attempt(self):
+        """Generated code can raise anything; the loop must not die on it."""
+        def evaluator(v):
+            if v == 7:
+                raise ZeroDivisionError("division by zero")
+            return float(v)
+        llm = MockLLM([envelope(7), envelope(2)])
+        best, best_score, log = build_and_validate(
+            llm, evaluator, lambda c, sc, cur, scur: sc < scur,
+            incumbent=5, spec=IntSpec(), budget=1, retries=1, minimize=True)
+        self.assertEqual((best, best_score), (2, 2.0))
+        self.assertEqual([kind for _, kind, _ in log], ["accepted"])
+
     def test_maximization_uses_the_same_loop(self):
         llm = MockLLM([envelope(7)])
         best, best_score, _ = build_and_validate(

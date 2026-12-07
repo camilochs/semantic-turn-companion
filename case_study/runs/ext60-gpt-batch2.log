@@ -1,0 +1,20 @@
+ok: pre-flight, variant C, generator call: 117 output tokens, stop 'stop', 3 s in
+ok: pre-flight, variant CS, generator call: 135 output tokens, stop 'stop', 6 s in
+ok: pre-flight, variant CSR, reflector call: 76 output tokens, stop 'stop', 11 s in
+ok: pre-flight, variant CSR, generator call: 118 output tokens, stop 'stop', 14 s in
+C seed 16: train 4.21%  test 4.35%  calls 60  tokens 16352+2475  $0.0575  invalid 0
+CS seed 16: train 4.26%  test 4.74%  calls 60  tokens 25075+13568  $0.1858  invalid 0
+CSR seed 16: train 4.26%  test 4.69%  calls 120  tokens 60662+20032  $0.3216  invalid 0
+C seed 17: train 4.36%  test 4.89%  calls 60  tokens 16754+3222  $0.0657  invalid 0
+CS seed 17: train 4.36%  test 4.89%  calls 60  tokens 22938+11264  $0.1585  invalid 0
+CSR seed 17: train 4.31%  test 4.89%  calls 120  tokens 56145+16599  $0.2783  invalid 0
+C seed 18: train 4.01%  test 4.45%  calls 60  tokens 17227+2842  $0.0629  invalid 0
+CS seed 18: train 4.21%  test 4.79%  calls 60  tokens 25744+15213  $0.2036  invalid 0
+CSR seed 18: train 4.36%  test 4.74%  calls 120  tokens 46066+13129  $0.2234  invalid 0
+C seed 19: train 3.67%  test 4.05%  calls 60  tokens 14296+4739  $0.076  invalid 0
+CS seed 19: train 4.51%  test 5.09%  calls 60  tokens 26556+14390  $0.197  invalid 0
+CSR seed 19: train 4.26%  test 4.74%  calls 120  tokens 55642+17310  $0.2844  invalid 0
+C seed 20: train 4.31%  test 4.79%  calls 60  tokens 16619+2575  $0.059  invalid 0
+CS seed 20: train 3.71%  test 4.10%  calls 60  tokens 31489+18545  $0.2484  invalid 0
+CSR seed 20: train 3.76%  test 4.35%  calls 120  tokens 62726+19514  $0.3206  invalid 0
+ALL RUNS DONE

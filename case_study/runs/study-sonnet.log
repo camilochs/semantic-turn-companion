@@ -1,0 +1,16 @@
+C seed 1: train 4.41%  test 4.69%  calls 20  tokens 8585+5470  $0.0719  invalid 0
+CS seed 1: train 4.41%  test 4.74%  calls 20  tokens 10273+4342  $0.064  invalid 0
+CSR seed 1: train 4.36%  test 4.74%  calls 41  tokens 36397+14437  $0.2172  invalid 0
+C seed 2: train 4.41%  test 4.74%  calls 20  tokens 7173+4101  $0.0554  invalid 0
+CS seed 2: train 4.36%  test 4.89%  calls 20  tokens 10555+4501  $0.0661  invalid 0
+CSR seed 2: train 4.31%  test 4.79%  calls 50  tokens 52296+21415  $0.3187  invalid 3
+C seed 3: train 4.41%  test 4.79%  calls 20  tokens 7534+4326  $0.0583  invalid 0
+CS seed 3: train 4.36%  test 4.79%  calls 20  tokens 10459+4227  $0.0632  invalid 0
+CSR seed 3: train 4.36%  test 4.74%  calls 40  tokens 28771+12704  $0.1846  invalid 0
+C seed 4: train 4.36%  test 4.89%  calls 20  tokens 7279+4268  $0.0572  invalid 0
+CS seed 4: train 4.31%  test 4.74%  calls 20  tokens 11205+5027  $0.0727  invalid 0
+CSR seed 4: train 4.36%  test 4.79%  calls 40  tokens 32311+13893  $0.2036  invalid 0
+C seed 5: train 4.41%  test 4.74%  calls 20  tokens 7097+4084  $0.055  invalid 0
+CS seed 5: train 4.36%  test 4.79%  calls 20  tokens 10375+4355  $0.0643  invalid 0
+CSR seed 5: train 4.31%  test 4.79%  calls 42  tokens 36186+14896  $0.2213  invalid 1
+ALL RUNS DONE

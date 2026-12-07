@@ -1,0 +1,1 @@
+GP seed 32: after 60 evaluations 4.26%  after 500 4.21%  after 5000 4.06%  held out 4.64%  distinct trees 3300

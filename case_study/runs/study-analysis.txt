@@ -1,0 +1,42 @@
+
+== anthropic:claude-sonnet-5-5   runs per variant: {'C': 5, 'CS': 5, 'CSR': 5}
+variant  train: q1 / median / q3      held out: median  at half the steps   calls    tokens in+out     USD  invalid  repaired
+C          4.41 /   4.41 /   4.41%          4.74%             4.41%               100    37668+22249     0.298        0         0
+CS         4.36 /   4.36 /   4.36%          4.79%             4.36%               100    52867+22452     0.330        0         0
+CSR        4.31 /   4.36 /   4.36%          4.79%             4.36%               213   185961+77345     1.145        4         9
+   each proposal against the heuristic it was made from (median of the runs; worse per run in brackets):
+   C    better   5%  equal  15%  worse  80%  invalid   0%   [80, 35, 95, 60, 80]   median loss of a worse one 0.32 points
+   CS   better  10%  equal  15%  worse  70%  invalid   0%   [60, 85, 75, 65, 70]   median loss of a worse one 0.10 points
+   CSR  better  10%  equal  15%  worse  75%  invalid   0%   [90, 30, 70, 75, 80]   median loss of a worse one 0.10 points
+   share of worse proposals: CS lower than C: median gap +10 points of share, band 20, p = 0.568 -> no distinguishable difference
+   share of worse proposals: CSR lower than CS: median gap -5 points of share, band 10, p = 0.476 -> no distinguishable difference
+   share of worse proposals: CSR lower than C: median gap +5 points of share, band 20, p = 0.500 -> no distinguishable difference
+   P1 scores add something (CS better than C, equal evaluations): median gap +0.05 points, band 0.00, p = 0.083 -> no distinguishable difference
+   P1 reverse (C better than CS): median gap -0.05 points, band 0.00, p = 0.996 -> no distinguishable difference
+   P2 reflection adds something (CSR better than CS, equal evaluations): median gap +0.00 points, band 0.05, p = 0.321 -> no distinguishable difference
+   P2 reverse (CS better than CSR): median gap +0.00 points, band 0.05, p = 0.941 -> no distinguishable difference
+   P3 at equal calls (CSR after 10 steps better than CS after 20): median gap +0.00 points, band 0.05, p = 0.321 -> no distinguishable difference
+   P3 reverse (CS after 20 better than CSR after 10): median gap +0.00 points, band 0.05, p = 0.941 -> no distinguishable difference
+   held out: CSR better than C: median gap -0.05 points, band 0.05, p = 0.599 -> no distinguishable difference
+
+== openai:gpt-6.2-sol   runs per variant: {'C': 5, 'CS': 5, 'CSR': 5}
+variant  train: q1 / median / q3      held out: median  at half the steps   calls    tokens in+out     USD  invalid  repaired
+C          4.01 /   4.31 /   4.36%          4.55%             4.36%               100    24129+8729      0.136        0         0
+CS         4.41 /   4.41 /   4.41%          4.74%             4.41%               100    30580+14155     0.203        0         0
+CSR        3.76 /   4.26 /   4.31%          4.69%             4.26%               200   105549+35027     0.561        0         2
+   each proposal against the heuristic it was made from (median of the runs; worse per run in brackets):
+   C    better  10%  equal   0%  worse  90%  invalid   0%   [90, 90, 85, 85, 90]   median loss of a worse one 0.40 points
+   CS   better   5%  equal  25%  worse  70%  invalid   0%   [75, 80, 70, 65, 70]   median loss of a worse one 0.37 points
+   CSR  better  20%  equal  35%  worse  45%  invalid   0%   [45, 45, 47, 60, 45]   median loss of a worse one 0.15 points
+   share of worse proposals: CS lower than C: median gap +20 points of share, band 5, p = 0.004 -> DIFFERENCE
+   share of worse proposals: CSR lower than CS: median gap +25 points of share, band 5, p = 0.004 -> DIFFERENCE
+   share of worse proposals: CSR lower than C: median gap +45 points of share, band 5, p = 0.004 -> DIFFERENCE
+   P1 scores add something (CS better than C, equal evaluations): median gap -0.10 points, band 0.35, p = 1.000 -> no distinguishable difference
+   P1 reverse (C better than CS): median gap +0.10 points, band 0.35, p = 0.012 -> no distinguishable difference
+   P2 reflection adds something (CSR better than CS, equal evaluations): median gap +0.15 points, band 0.55, p = 0.008 -> no distinguishable difference
+   P2 reverse (CS better than CSR): median gap -0.15 points, band 0.55, p = 1.000 -> no distinguishable difference
+   P3 at equal calls (CSR after 10 steps better than CS after 20): median gap +0.15 points, band 0.15, p = 0.044 -> DIFFERENCE
+   P3 reverse (CS after 20 better than CSR after 10): median gap -0.15 points, band 0.15, p = 0.996 -> no distinguishable difference
+   held out: CSR better than C: median gap -0.15 points, band 0.54, p = 0.488 -> no distinguishable difference
+
+reference: first fit 4.75%, best fit 4.41% (training instances); spent 2.67 USD; failed runs: 0
