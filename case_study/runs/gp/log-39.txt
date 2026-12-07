@@ -1,0 +1,1 @@
+GP seed 39: after 60 evaluations 4.06%  after 500 3.71%  after 5000 3.22%  held out 3.85%  distinct trees 3427

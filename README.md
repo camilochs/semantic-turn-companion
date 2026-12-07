@@ -125,7 +125,8 @@ its own process, which is the only isolation on offer.
 | `llm.py` | §*Developing LLM variation operators* | the model interface: offline `MockLLM`, optional `AnthropicLLM`, and the loader for the completion pools |
 | `tsp_transient.py` | §*One traced iteration* | the transient, numeric-conditioned operator |
 | `bpp_amortized.py` | §*A second trace: a code-emitting operator* | the amortized, code-conditioned operator |
-| `ablation.py`, `candidates.json` | App. *Placing every method: a drop-channel audit* | the ablation behind the placement rule |
+| `case_study/` | §*A case study* | the runs behind the paper's case study: three prompts, two models, the same search without a model, and genetic programming, all on one task. Start at [`case_study/PREREG.md`](case_study/PREREG.md) |
+| `ablation.py`, `candidates.json` | | an earlier, smaller check on the bin-packing demo: the same prompt with and without the natural-language idea |
 | `fixtures/` | | the completions the mock model returns. One file, read by Python and by C++, because two copies of a pool drift on the first edit |
 | `cpp/` | Algorithm 1, again | the port and the emitted-C++ demo. See [`cpp/README.md`](cpp/README.md) |
 | `expected/` | | the frozen output of each demo |
@@ -155,25 +156,40 @@ cared about.
 For a study rather than a demo: pin a dated model snapshot, fix and report the seed,
 run several repetitions. One run is not evidence.
 
-## Validation of the placement rule
+## The case study
 
-Two checks, two different questions.
+The paper asks what a prompt should carry besides the candidate: scores, a reflection,
+both. `case_study/` holds the runs that answer it for one task, online bin packing,
+with the loop of `search.py`. Three prompts differ in one thing at a time: the
+candidate alone (`C`), the candidate with scores (`CS`), and both plus a reflection
+written by a second call (`CSR`). I wrote the design down in
+[`case_study/PREREG.md`](case_study/PREREG.md) before the runs that count.
 
-**Is the labeling reproducible?** Three LLM coders, one from each of three model
-families, saw only the placement rule and the channel descriptions, and classified
-the twelve methods of the evidence table. They coincide on nine. Chance-corrected
-agreement is Gwet's AC1 = 0.73. The disagreements land on the rows whose channel
-description leaves the representation open, which is where they should land.
+```bash
+python3 case_study/analyze.py case_study/runs/ext60
+```
 
-**Does the channel carry weight?** `ablation.py` removes the natural-language idea
-and holds the parent code and the scores fixed. On this bin-packing task both
-conditions reach the optimum, so on this task the natural-language channel is not
-doing the work: the operator gets to best fit with it or without it. That is a
-negative result and the paper reports it as one. How much a present channel
-contributes depends on the task.
+```
+== openai:gpt-6.2-sol   runs per variant: {'C': 10, 'CS': 10, 'CSR': 10}
+variant  train: q1 / median / q3      held out: median  at half the steps   calls    tokens in+out     USD  invalid  r
+C          3.85 /   4.04 /   4.25%          4.42%             4.11%               600   162923+34468     0.671        
+CS         3.73 /   4.14 /   4.26%          4.64%             4.31%               600   313396+197230    2.599        
+CSR        4.15 /   4.26 /   4.35%          4.74%             4.31%              1196   657350+203944    3.354        
+   each proposal against the heuristic it was made from (median of the runs; worse per run in brackets):
+   C    better   3%  equal   0%  worse  97%  invalid   0%   [97, 97, 93, 97, 93, 97, 95, 97, 93, 97]   median loss of 
+   CS   better  10%  equal  25%  worse  62%  invalid   0%   [53, 58, 57, 28, 67, 77, 85, 48, 88, 78]   median loss of 
+   CSR  better   5%  equal  38%  worse  56%  invalid   0%   [57, 37, 48, 73, 69, 48, 60, 68, 50, 55]   median loss of 
+```
 
-To run your own, regenerate the `{"FULL": [...], "ABLATED": [...]}` JSON with
-`AnthropicLLM` or any operator and pass it the same way.
+With scores in the prompt the share of proposals that are worse than their parent
+falls from 97% to 62%, and after 60 proposals the final heuristics cannot be told
+apart. `runs/noLLM` holds the same search without a model and `runs/gp` holds genetic
+programming with 5,000 evaluations, which ends below every prompt.
+`case_study/make_paper_assets.py` builds the paper's table and its two figures from
+these files.
+
+To run it again you need your own API keys. `case_study/run_all.py` sends one step of
+each prompt first and refuses to launch if that step fails.
 
 ## A note on the word semantic
 

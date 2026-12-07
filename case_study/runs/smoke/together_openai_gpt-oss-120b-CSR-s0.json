@@ -1,0 +1,21 @@
+{
+ "model": "together:openai/gpt-oss-120b",
+ "variant": "CSR",
+ "seed": 0,
+ "steps": 3,
+ "curve": [
+  4.408122833085686,
+  4.408122833085686,
+  4.408122833085686
+ ],
+ "final_train": 4.408122833085686,
+ "final_test": 4.743083003952569,
+ "final_code": "def priority(item, bins):\n    \"\"\"\n    Best\u2011fit heuristic for online bin packing (capacity 100).\n    Returns a score for each bin that the item fits into.\n    Higher score \u21d2 the bin with the smallest leftover after placing the item.\n    \"\"\"\n    # bins already contains only the remaining capacities that can accommodate `item`\n    # Score = negative leftover (the larger, the tighter the fit).\n    # A tiny tie\u2011breaker based on bin order is added to keep the result deterministic.\n    return [-(c - item) - i * 1e-6 for i, c in enumerate(bins)]",
+ "calls": 6,
+ "tokens_in": 2847,
+ "tokens_out": 3560,
+ "usd": 0.0026,
+ "invalid_steps": 0,
+ "repaired_steps": 0,
+ "accepted_steps": 1
+}

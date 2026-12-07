@@ -1,0 +1,25 @@
+\begin{tabular}{llllllllll}
+\toprule
+Model & Steps & Prompt & Runs & Final excess (\%) & Held out (\%) & Worse / equal / better (\%) & Accepted & Calls & USD \\
+\midrule
+GPT-6.2 Sol & 20 & candidate alone & 5 & 4.31 [3.71, 4.36] & 4.55 & 88 / 2 / 10 & 2 & 20 & 0.03 \\
+ &  & + scores & 5 & 4.41 [4.36, 4.41] & 4.74 & 72 / 22 / 6 & 1 & 20 & 0.04 \\
+ &  & + scores and reflection & 5 & 4.26 [3.76, 4.36] & 4.69 & 48 / 34 / 17 & 4 & 40 & 0.11 \\
+\midrule
+GPT-6.2 Sol & 60 & candidate alone & 10 & 4.04 [3.67, 4.36] & 4.42 & 96 / 1 / 4 & 2 & 60 & 0.07 \\
+ &  & + scores & 10 & 4.14 [3.52, 4.51] & 4.64 & 64 / 27 / 9 & 6 & 60 & 0.26 \\
+ &  & + scores and reflection & 10 & 4.26 [3.37, 4.36] & 4.74 & 56 / 38 / 6 & 3 & 120 & 0.34 \\
+\midrule
+Claude Sonnet 5.5 & 20 & candidate alone & 5 & 4.41 [4.36, 4.41] & 4.74 & 70 / 22 / 8 & 1 & 20 & 0.06 \\
+ &  & + scores & 5 & 4.36 [4.31, 4.41] & 4.79 & 71 / 16 / 13 & 2 & 20 & 0.07 \\
+ &  & + scores and reflection & 5 & 4.36 [4.31, 4.36] & 4.79 & 69 / 16 / 11 & 2 & 43 & 0.23 \\
+\midrule
+Claude Sonnet 5.5 & 60 & candidate alone & 5 & 4.36 [4.31, 4.41] & 4.79 & 93 / 5 / 3 & 2 & 60 & 0.19 \\
+ &  & + scores & 5 & 4.36 [4.31, 4.36] & 4.89 & 83 / 14 / 3 & 1 & 60 & 0.19 \\
+ &  & + scores and reflection & 5 & 4.31 [4.21, 4.36] & 4.79 & 71 / 24 / 4 & 2 & 123 & 0.62 \\
+\midrule
+No model & 60 & hand-written mutation & 10 & 4.41 [4.21, 4.41] & 4.74 & 68 / 31 / 2 & 1 & 0 & 0.00 \\
+ &  & random sampling & 10 & 4.41 [4.21, 4.41] & 4.74 & 79 / 19 / 2 & 1 & 0 & 0.00 \\
+ & 5,000 & genetic programming, population of 50 & 10 & 3.32 [3.12, 4.06] & 3.83 & -- & -- & 0 & 0.00 \\
+\bottomrule
+\end{tabular}

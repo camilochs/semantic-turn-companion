@@ -1,0 +1,8 @@
+ok: pre-flight, variant C, generator call: 189 output tokens, stop 'end_turn', 3 s in
+ok: pre-flight, variant CS, generator call: 179 output tokens, stop 'end_turn', 5 s in
+ok: pre-flight, variant CSR, reflector call: 324 output tokens, stop 'end_turn', 10 s in
+ok: pre-flight, variant CSR, generator call: 140 output tokens, stop 'end_turn', 13 s in
+C seed 15: train 4.36%  test 4.74%  calls 60  tokens 26427+16363  $0.2165  invalid 0
+CS seed 15: train 4.31%  test 4.79%  calls 60  tokens 30666+11569  $0.177  invalid 0
+CSR seed 15: train 4.36%  test 4.74%  calls 123  tokens 106636+45033  $0.6636  invalid 0
+ALL RUNS DONE
